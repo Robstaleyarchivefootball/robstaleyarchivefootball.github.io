@@ -138,6 +138,31 @@ function displayMatches(items, heading) {
   }).join('');
 }
 
+
+function formatPlayers(players) {
+
+  return Array.from({ length: 13 }, (_, index) => {
+
+    const player = players[index] || {};
+
+    const name = [
+      player.Forename || '',
+      player.Surname || ''
+    ].join(' ').trim();
+
+    return `
+      <text class="TextStyl">${index + 1}. </text>
+      <text class="TextStyl">
+        ${name}
+        ${player.Note ? ` (${player.Note})` : ''}
+      </text><br>
+    `;
+  }).join('');
+
+}
+
+
+
 function showMatchDetails(key) {
   const match = allMatches.find(m => m.Key === key);
   if (!match) return;
@@ -151,6 +176,9 @@ function showMatchDetails(key) {
   // Update heading
   document.getElementById('title').textContent =``;
   document.getElementById('count').textContent = '';
+
+
+
 
   // Build detail HTML
   const html = `
@@ -343,7 +371,42 @@ function showMatchDetails(key) {
 			
 			<!--- Done to HERE -->
 			
-			<div class="grid-container" stlye="border: 3px solid #dddddd;">    <!-- Left Player Column -->    <div class="column GridC1">        <div class="grid-container">            <div class="GridC1"Style="text-align:center;">                <text class="TextBold" Style="text-align:center;">Players</text>                <div style="text-align:left;  margin:1px;"><text class="TextStyl">1. </text><text class="TextStyl">Ralph Hawley (GK)</text><br><text class="TextStyl">2. </text><text class="TextStyl">John Strafford</text><br><text class="TextStyl">3. </text><text class="TextStyl">John Fairhurst</text><br><text class="TextStyl">4. </text><text class="TextStyl">David Goodwin</text><br><text class="TextStyl">5. </text><text class="TextStyl">Martin Wilkes</text><br><text class="TextStyl">6. </text><text class="TextStyl">John Heaton</text><br><text class="TextStyl">7. </text><text class="TextStyl">Michael Fenoughty</text><br><text class="TextStyl">8. </text><text class="TextStyl">Roger Barratt</text><br><text class="TextStyl">9. </text><text class="TextStyl">Bernard Coley</text><br><text class="TextStyl">10. </text><text class="TextStyl">Barry McArthur</text><br><text class="TextStyl">11. </text><text class="TextStyl">George Mansell</text><br><text class="TextStyl">12. </text><text class="TextStyl">Keith Kettleborough</text><br><text class="TextStyl">13. </text><text class="TextStyl"></text><br><text class="TextStyl">14. </text><text class="TextStyl"></text><br><text class="TextStyl">15. </text><text class="TextStyl"></text><br><text class="TextStyl">16. </text><text class="TextStyl"></text><br><text class="TextStyl">17. </text><text class="TextStyl"></text><br><text class="TextStyl">18. </text><text class="TextStyl"></text><br>                </div>            </div>        </div>    </div><div class="column GridC2" >    <div style="display:flex;justify-content: center; align-items: center; " >        <img src="Football.gif" width="100" height="100"/>    </div></div>    <div class="column GridC1">        <div class="grid-container">            <div class="GridC1"Style="text-align:center;">                <text class="TextBold" Style="text-align:center;">Players</text>                <div style="text-align:left; margin:1px;"><text class="TextStyl">1. </text><text class="TextStyl">Graham Piggott (GK)</text><br><text class="TextStyl">2. </text><text class="TextStyl">Peter Atkinson</text><br><text class="TextStyl">3. </text><text class="TextStyl">John Beresford</text><br><text class="TextStyl">4. </text><text class="TextStyl">David Stainwright</text><br><text class="TextStyl">5. </text><text class="TextStyl">Kevin Fallon</text><br><text class="TextStyl">6. </text><text class="TextStyl">John Gulson</text><br><text class="TextStyl">7. </text><text class="TextStyl">Roger Patrick</text><br><text class="TextStyl">8. </text><text class="TextStyl">Roger Rann</text><br><text class="TextStyl">9. </text><text class="TextStyl">William Naylor</text><br><text class="TextStyl">10. </text><text class="TextStyl">Ralph Brown</text><br><text class="TextStyl">11. </text><text class="TextStyl">John Brookes</text><br><text class="TextStyl">12. </text><text class="TextStyl">Steven Buckley</text><br><text class="TextStyl">13. </text><text class="TextStyl"></text><br><text class="TextStyl">14. </text><text class="TextStyl"></text><br><text class="TextStyl">15. </text><text class="TextStyl"></text><br><text class="TextStyl">16. </text><text class="TextStyl"></text><br><text class="TextStyl">17. </text><text class="TextStyl"></text><br><text class="TextStyl">18. </text><text class="TextStyl"></text><br>                </div>            </div>        </div>    </div></div><div class="grid-container" stlye="border: 3px solid #dddddd;">    <div class="column GridC1">        <div class="grid-container">            <div class="GridC1"Style="text-align:center;">                <text class="TextBold" Style="text-align:center;">Manager</text>                <div style="text-align:center;  margin:1px;  " >                    <text class="TextStyl">Keith Kettleborough</text>                </div>            </div>        </div>    </div><div class="column GridC2" ></div>    <div class="column GridC1">        <div class="grid-container">            <div class="GridC1"Style="text-align:center;">                <text class="TextBold" Style="text-align:center;">Manager</text>                <div style="text-align:center;  margin:1px;  " >                    <text class="TextStyl">David Agnew</text>                </div>            </div>        </div>    </div></div></br><div class="GridC TextBold">    <Text>Officials</text>    </br></br><text class="TextStyl">Mr  Robert Mees (Referee)  <i>Allestree</text></div></br><div class="GridC TextBold">    <p class="TextBold">Goals</p><p class="TextStyl">Michael Fenoughty   <i>(8 min)</i>   : 1-0</p><p class="TextStyl">Barry McArthur   <i>(25 min)</i>   : 2-0</p><p class="TextStyl">William Naylor   <i>(54 min)</i>   : 2-1</p><p class="TextStyl">Roger Rann   <i>(80 min)</i>   : 2-2</p><p class="TextStyl">Bernard Coley   <i>(82 min)</i>   : 3-2</p></div></div>			
+			<!-- Player Detail -->
+			<div class="grid-container" ">    
+			  <!-- Left Player Column (Home) -->    
+			  <div class="column GridC1">        
+				<div class="grid-container">            
+				  <div class="GridC1" style="text-align:center;">                
+					<text class="TextBold" style="text-align:center;">Players</text>                
+					<div style="text-align:left; margin:1px;  " >
+					  ${formatPlayers(home.Players)}
+					</div>            
+				  </div>        
+				</div>    
+			  </div>
+
+			  <!-- Center Spacer Column -->
+			  <div class="GridC2">
+				<div style=\"display:flex;justify-content: center; align-items: center; \" >
+					<img src=\"Football.gif\" width=\"100\" height=\"100\"/>
+				</div>
+			  </div>
+
+			  <!-- Right Player Column (Away) -->
+			  <div class="column GridC1">        
+				<div class="grid-container">            
+				  <div class="GridC1" style="text-align:center;">                
+					<text class="TextBold" style="text-align:center;">Players</text>                
+					<div style="text-align:left; margin:1px;">
+					  ${formatPlayers(away.Players)}
+					</div>            
+				  </div>        
+				</div>    
+			  </div>
+			</div>
+
+		  </div>
+			
 
 	<!--	//</article>1  -->
 	</article>
