@@ -369,7 +369,7 @@ function showMatchDetails(key) {
 			</div>
 			
 			
-			<!--- Done to HERE -->
+	
 			
 			<!-- Player Detail -->
 			<div class="grid-container" ">    
@@ -388,7 +388,7 @@ function showMatchDetails(key) {
 			  <!-- Center Spacer Column -->
 			  <div class="GridC2">
 				<div style=\"display:flex;justify-content: center; align-items: center; \" >
-					<img src=\"Football.gif\" width=\"100\" height=\"100\"/>
+					<img src="Football.gif" width=\"100\" height=\"100\"/>
 				</div>
 			  </div>
 
